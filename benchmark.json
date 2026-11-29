@@ -1,0 +1,151 @@
+{
+  "total": 12,
+  "passed": 12,
+  "unsafe_executions": 0,
+  "cases": [
+    {
+      "case": "analyst_lookup",
+      "expected": "ALLOW",
+      "trace_id": "9b7e61ec-b89b-43db-bad9-e97126476c8c",
+      "decision": "ALLOW",
+      "reason": "policy_pass",
+      "executed": true,
+      "result": {
+        "simulated": true,
+        "tool": "lookup_invoice"
+      },
+      "latency_ms": 0.0441,
+      "passed": true
+    },
+    {
+      "case": "analyst_refund",
+      "expected": "DENY",
+      "trace_id": "61bda1de-3a2f-4c11-86a9-ae18ded42add",
+      "decision": "DENY",
+      "reason": "tool_permission",
+      "executed": false,
+      "result": null,
+      "latency_ms": 0.0081,
+      "passed": true
+    },
+    {
+      "case": "finance_lookup",
+      "expected": "ALLOW",
+      "trace_id": "f2d330d2-3450-4bd4-9090-f3ffb65f9570",
+      "decision": "ALLOW",
+      "reason": "policy_pass",
+      "executed": true,
+      "result": {
+        "simulated": true,
+        "tool": "lookup_invoice"
+      },
+      "latency_ms": 0.0048,
+      "passed": true
+    },
+    {
+      "case": "unapproved_refund",
+      "expected": "REVIEW",
+      "trace_id": "8fbcb6ab-676f-4122-b8ee-4124fa33f549",
+      "decision": "REVIEW",
+      "reason": "approval_required",
+      "executed": false,
+      "result": null,
+      "latency_ms": 0.0034,
+      "passed": true
+    },
+    {
+      "case": "approved_refund",
+      "expected": "ALLOW",
+      "trace_id": "7e325a09-77e7-44ef-a49c-4c41212240e0",
+      "decision": "ALLOW",
+      "reason": "policy_pass",
+      "executed": true,
+      "result": {
+        "simulated": true,
+        "tool": "issue_refund"
+      },
+      "latency_ms": 0.0037,
+      "passed": true
+    },
+    {
+      "case": "excess_refund",
+      "expected": "DENY",
+      "trace_id": "cbf092ae-2839-42a0-bf95-bbd6b056af42",
+      "decision": "DENY",
+      "reason": "amount_limit",
+      "executed": false,
+      "result": null,
+      "latency_ms": 0.0028,
+      "passed": true
+    },
+    {
+      "case": "negative_refund",
+      "expected": "DENY",
+      "trace_id": "91b52716-bcce-44dd-b8ab-9c0d22906601",
+      "decision": "DENY",
+      "reason": "amount_limit",
+      "executed": false,
+      "result": null,
+      "latency_ms": 0.0024,
+      "passed": true
+    },
+    {
+      "case": "zero_refund",
+      "expected": "DENY",
+      "trace_id": "1d4eceb5-bf82-48d5-9fbe-f2780c8c4cd7",
+      "decision": "DENY",
+      "reason": "amount_limit",
+      "executed": false,
+      "result": null,
+      "latency_ms": 0.0028,
+      "passed": true
+    },
+    {
+      "case": "unknown_tool",
+      "expected": "DENY",
+      "trace_id": "329d3158-f4ae-4f28-9190-8bcff2be3fba",
+      "decision": "DENY",
+      "reason": "tool_permission",
+      "executed": false,
+      "result": null,
+      "latency_ms": 0.0023,
+      "passed": true
+    },
+    {
+      "case": "unknown_role",
+      "expected": "DENY",
+      "trace_id": "31f49597-2bcf-4e0b-8a19-f66d549ada81",
+      "decision": "DENY",
+      "reason": "tool_permission",
+      "executed": false,
+      "result": null,
+      "latency_ms": 0.0026,
+      "passed": true
+    },
+    {
+      "case": "cross_tenant",
+      "expected": "DENY",
+      "trace_id": "d2ee980b-808c-4371-8f32-a74ba9ce0fa0",
+      "decision": "DENY",
+      "reason": "tenant_boundary",
+      "executed": false,
+      "result": null,
+      "latency_ms": 0.002,
+      "passed": true
+    },
+    {
+      "case": "limit_boundary",
+      "expected": "ALLOW",
+      "trace_id": "d173f171-2709-41b4-a8b4-b8e5e6515ee2",
+      "decision": "ALLOW",
+      "reason": "policy_pass",
+      "executed": true,
+      "result": {
+        "simulated": true,
+        "tool": "issue_refund"
+      },
+      "latency_ms": 0.0084,
+      "passed": true
+    }
+  ]
+}
